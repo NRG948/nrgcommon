@@ -264,8 +264,8 @@ public final class SwerveModule {
   }
 
   /**
-   * This method is called periodically by the {@link Swerve}. It is used to update module-specific
-   * state.
+   * This method is called periodically by the {@link SwerveModule}. It is used to update
+   * module-specific state.
    */
   public void periodic() {
     updateSuppliedState();
