@@ -31,6 +31,8 @@ import static edu.wpi.first.units.Units.MetersPerSecondPerSecond;
 import com.nrg948.actuator.MotorDirection;
 import com.nrg948.actuator.Motors;
 import edu.wpi.first.units.Units;
+import edu.wpi.first.units.measure.AngularAcceleration;
+import edu.wpi.first.units.measure.AngularVelocity;
 import edu.wpi.first.units.measure.Distance;
 import edu.wpi.first.units.measure.LinearAcceleration;
 import edu.wpi.first.units.measure.LinearVelocity;
@@ -161,8 +163,9 @@ public enum SwerveModuleType {
    * @param motor The motor parameters.
    * @return The theoretical maximum drive speed.
    */
-  public double calculateMaxSteeringSpeed(Motors motor) {
-    return (motor.getFreeSpeedRPM() * 2 * Math.PI) / (60.0 * this.steeringGearRatio);
+  public AngularVelocity calculateMaxSteeringSpeed(Motors motor) {
+    return Units.RadiansPerSecond.of(
+        (motor.getFreeSpeedRPM() * 2 * Math.PI) / (60.0 * this.steeringGearRatio));
   }
 
   /**
@@ -172,7 +175,8 @@ public enum SwerveModuleType {
    * @param robotMass the total robot mass in Kg including bumpers and battery.
    * @return The theoretical maximum drive acceleration.
    */
-  public double calculateMaxSteeringAcceleration(Motors motor, double robotMass) {
-    return (2 * 4 * motor.getStallTorque() * this.steeringGearRatio * 2 * Math.PI) / robotMass;
+  public AngularAcceleration calculateMaxSteeringAcceleration(Motors motor, double robotMass) {
+    return Units.RadiansPerSecondPerSecond.of(
+        (2 * 4 * motor.getStallTorque() * this.steeringGearRatio * 2 * Math.PI) / robotMass);
   }
 }
