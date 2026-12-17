@@ -42,11 +42,6 @@ repositories {
     maven {
         url = 'https://frcmaven.wpi.edu/artifactory/release/'
     }
-
-    // Add the REV Robotics Maven repository
-    maven {
-        url = 'https://maven.revrobotics.com/'
-    }
 }
 
 java {
