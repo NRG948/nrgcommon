@@ -21,4 +21,4 @@ jobs:
           target-folder: javadoc
           project: gradle
           custom-command: ./gradlew javadoc
-          subdirectories: nrgcommon nrgcommon-processor
+          subdirectories: nrgcommon nrgcommon-ctre nrgcommon-processor nrgcommon-rev nrgcommon-swerve
