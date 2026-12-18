@@ -2,7 +2,21 @@
 
 [![Javadoc](https://img.shields.io/badge/JavaDoc-Online-green)](https://NRG948.github.io/nrgcommon/javadoc/nrgcommon/javadoc)
 
+## Overview
+
 This repository contains common code that is shared among robots created by [FRC Team 948 - Newport Robotics Group (NRG)](https://www.nrg948.com/).
+
+The NRG Common Java Library is made up of several subprojects each publishing their own module to Github Packages. Add each module as needed to the `dependencies` section in your robot's `build.gradle` file.
+
+The following table lists the current subprojects.
+
+| Subproject | Description |
+|------------|-------------|
+| `nrgcommon`  | Common definitions and utilities used by all subprojects and robot code. |
+| `nrgcommon-ctre` | Motor controller and sensor implementations based on the [CTR Electronics Phoenix 6 library](https://docs.ctr-electronics.com/). |
+| `nrgcommon-processor` | Annotation processor for the autonomous and dashboard annotations defined by `nrgcommon`. |
+| `nrgcommon-rev` | Motor controller and sensor implementations based on the [REVLib library](https://docs.revrobotics.com/revlib). |
+| `nrgcommon-swerve` | NRG948 Swerve drive implementation. |
 
 ## Releases
 
@@ -44,7 +58,7 @@ repositories {
 }
 ```
 
-Finally, add the NRG Common Java Library and its annotation processor as dependencies in your `build.gradle` file.
+Finally, add the `nrgcommon` module and its annotation processor as dependencies in your `build.gradle` file.
 
 ```gradle
 def nrgcommon = [
@@ -55,9 +69,62 @@ dependencies {
     annotationProcessor "com.nrg948:nrgcommon-processor:${nrgcommon.version}"
 
     implementation "com.nrg948:nrgcommon:${nrgcommon.version}"
+    // Add other `nrgcommon-*` modules as needed
 }
 ```
 
 > **NOTE:** If you want the latest build from `main`, use version `'2026.3.1-SNAPSHOT'`. There may be breaking changes and it certainly will not be as stable, so use with caution.
 
 On the next build, the library will be downloaded from GitHub packages and installed in the Gradle build cache.
+
+## How to build the library
+
+The NRG Common library is made up of several subprojects. To reduce duplication and ease dependency management, common build settings are defined in a [Convention Plugin](https://docs.gradle.org/current/userguide/implementing_gradle_plugins_convention.html) under the `buildSrc/` directory. Dependent library versions are defined in the [Version Catalog]() in the `gradle/libs.version.toml` file. Common properties are defined in the `gradle.properties` file at the root of this repository.
+
+To build the NRG Common library, run the following command from the root directory of the repository at a command prompt:
+
+* On Windows
+
+    ```pwsh
+    ./gradlew build -Dorg.gradle.java.home="C:\Users\Public\wpilib\2026\jdk"
+    ```
+
+* On Linux and Mac OS
+
+    ```sh
+    ./gradlew build -Dorg.gradle.java.home="~/wpilib/2026/jdk"
+    ```
+
+When testing changes to the NRG Common library, build and publish the library to the local Maven repository.
+
+* On Windows
+
+    ```pwsh
+    ./gradlew build publishToMavenLocal -Dorg.gradle.java.home="C:\Users\Public\wpilib\2026\jdk"
+    ```
+
+* On Linux and Mac OS
+
+    ```sh
+    ./gradlew build publishToMavenLocal -Dorg.gradle.java.home="~/wpilib/2026/jdk"
+    ```
+
+The library can then be included in your robot project from the local Maven repository by including it and a dependency on the latest snapshot version in your `build.gradle` file:
+
+```gradle
+repositories {
+    mavenLocal()
+}
+
+def nrgcommon = [
+    version: 2026.3.1-SNAPSHOT
+]
+
+dependencies {
+    annotationProcessor "com.nrg948:nrgcommon-processor:${nrgcommon.version}"
+
+    implementation "com.nrg948:nrgcommon:${nrgcommon.version}"
+    // Add other `nrgcommon-*` modules as needed.
+}
+```
+

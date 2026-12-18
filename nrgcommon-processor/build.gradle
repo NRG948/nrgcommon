@@ -21,13 +21,10 @@
   OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
   SOFTWARE.
 */
-
 plugins {
-    // Apply the java-library plugin for API and implementation separation.
-    id 'java-library'
+    id 'nrgcommon.java-conventions'
 
-    id 'maven-publish'
-    id "com.diffplug.spotless"  version "7.0.1"
+    alias libs.plugins.spotless
 }
 
 spotless {
@@ -37,76 +34,18 @@ spotless {
     }
 }
 
-group = 'com.nrg948'
-version = '2026.3.1' + (Boolean.valueOf(System.getProperty("release")) ? "" : "-SNAPSHOT")
-
-sourceCompatibility = JavaVersion.VERSION_17
-targetCompatibility = JavaVersion.VERSION_17
-
-repositories {
-    mavenLocal()
-
-    // Use Maven Central for resolving dependencies.
-    mavenCentral()
-
-    // Add the WPILib Maven repository
-    maven {
-        url = 'https://frcmaven.wpi.edu/artifactory/release/'
-    }
-
-}
-
-def wpilib = [
-    version: '2026.2.1'
-]
-
 dependencies {
     implementation project(':nrgcommon')
 
-    implementation 'com.fasterxml.jackson.core:jackson-core:2.20.0'
-    implementation 'com.google.auto.service:auto-service-annotations:1.1.1'
-    implementation "edu.wpi.first.wpimath:wpimath-java:${wpilib.version}"
-    implementation "io.arxila.javatuples:javatuples:2.0.1"
+    implementation libs.auto.service.annotations
+    implementation libs.jackson.core
+    implementation libs.javatuples
 
-    annotationProcessor 'com.google.auto.service:auto-service:1.1.1'
+    annotationProcessor libs.auto.service
 
-    compileOnly "edu.wpi.first.cscore:cscore-java:${wpilib.version}"
-    compileOnly "edu.wpi.first.wpiutil:wpiutil-java:${wpilib.version}"
-}
-
-java {
-    withJavadocJar()
-    withSourcesJar()
-}
-
-tasks.named('test') {
-    // Use JUnit Platform for unit tests.
-    useJUnitPlatform()
-}
-
-javadoc {
-    options {
-        links 'https://docs.oracle.com/en/java/javase/17/docs/api/','https://github.wpilib.org/allwpilib/docs/release/java/'
-    }
-}
-
-publishing {
-    repositories {
-        mavenLocal()
-        maven {
-            name = "GitHubPackages"
-            url = "https://maven.pkg.github.com/NRG948/nrgcommon"
-            credentials {
-                username = System.getenv("GITHUB_ACTOR")
-                password = System.getenv("GITHUB_TOKEN")
-            }
-        }
-    }
-    publications {
-        gpr(MavenPublication) {
-            from(components.java)
-        }
-    }
+    compileOnly libs.wpilib.cscore
+    compileOnly libs.wpilib.wpimath
+    compileOnly libs.wpilib.wpiutil
 }
 
 // Reformat Java files before compiling the library.

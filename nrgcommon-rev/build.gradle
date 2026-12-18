@@ -21,13 +21,10 @@
   OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
   SOFTWARE.
 */
-
 plugins {
-    // Apply the java-library plugin for API and implementation separation.
-    id 'java-library'
+    id 'nrgcommon.java-conventions'
 
-    id 'maven-publish'
-    id "com.diffplug.spotless"  version "7.0.1"
+    alias libs.plugins.spotless
 }
 
 spotless {
@@ -37,72 +34,19 @@ spotless {
     }
 }
 
-group = 'com.nrg948'
-version = '2026.3.1' + (Boolean.valueOf(System.getProperty("release")) ? "" : "-SNAPSHOT")
-
-sourceCompatibility = JavaVersion.VERSION_17
-targetCompatibility = JavaVersion.VERSION_17
-
 repositories {
-    // Use Maven Central for resolving dependencies.
-    mavenCentral()
-
-    // Add the WPILib Maven repository
-    maven {
-        url = 'https://frcmaven.wpi.edu/artifactory/release/'
-    }
-
     // Add the REV Robotics Maven repository
     maven {
         url = 'https://maven.revrobotics.com/'
     }
 }
 
-def wpilib = [
-    version: '2026.2.1'
-]
-
 dependencies {
     api project(':nrgcommon')
 
-    api "com.revrobotics.frc:REVLib-java:2026.0.5"
-    api "edu.wpi.first.wpiunits:wpiunits-java:${wpilib.version}"
-    api "edu.wpi.first.wpiutil:wpiutil-java:${wpilib.version}"
-}
-
-java {
-    withJavadocJar()
-    withSourcesJar()
-}
-
-tasks.named('test') {
-    // Use JUnit Platform for unit tests.
-    useJUnitPlatform()
-}
-
-javadoc {
-    options {
-        links 'https://docs.oracle.com/en/java/javase/17/docs/api/','https://github.wpilib.org/allwpilib/docs/release/java/'
-    }
-}
-
-publishing {
-    repositories {
-        mavenLocal()
-        maven {
-            name = "GitHubPackages"
-            url = "https://maven.pkg.github.com/NRG948/nrgcommon"
-            credentials {
-                username = System.getenv("GITHUB_ACTOR")
-                password = System.getenv("GITHUB_TOKEN")
-            }
-        }
-    }
-    publications {
-        gpr(MavenPublication) {
-            from(components.java)
-        }
-    }
+    api libs.revlib
+    api libs.wpilib.wpiunits
+    api libs.wpilib.wpiutil
 }
 
 // Reformat Java files before compiling the library.
