@@ -49,5 +49,11 @@ dependencies {
     api libs.wpilib.wpiutil
 }
 
+javadoc {
+    options {
+        links += 'https://api.ctr-electronics.com/phoenix6/stable/java/'
+    }
+}
+
 // Reformat Java files before compiling the library.
 compileJava.dependsOn 'spotlessApply'
