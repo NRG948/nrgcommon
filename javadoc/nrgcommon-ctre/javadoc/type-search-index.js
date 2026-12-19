@@ -1,1 +1,0 @@
-typeSearchIndex = [{"l":"All Classes and Interfaces","u":"allclasses-index.html"},{"p":"com.nrg948.actuator.ctre","l":"TalonFXAdapter"},{"p":"com.nrg948.sensor.ctre","l":"TalonFXEncoderAdapter"},{"p":"com.nrg948.sensor.ctre","l":"TalonFXLimitSwitchAdapter"}];updateSearchResults();

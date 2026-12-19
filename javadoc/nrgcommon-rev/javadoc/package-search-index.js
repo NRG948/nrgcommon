@@ -1,1 +1,0 @@
-packageSearchIndex = [{"l":"All Packages","u":"allpackages-index.html"},{"l":"com.nrg948.actuator.rev"},{"l":"com.nrg948.sensor.rev"}];updateSearchResults();

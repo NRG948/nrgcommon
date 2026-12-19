@@ -1,1 +1,0 @@
-typeSearchIndex = [{"l":"All Classes and Interfaces","u":"allclasses-index.html"},{"p":"com.nrg948.drivetrain","l":"SwerveDrive"},{"p":"com.nrg948.drivetrain","l":"SwerveDriveParameters"},{"p":"com.nrg948.drivetrain","l":"SwerveModule"},{"p":"com.nrg948.drivetrain","l":"SwerveModuleParameters"},{"p":"com.nrg948.drivetrain","l":"SwerveModuleType"}];updateSearchResults();
