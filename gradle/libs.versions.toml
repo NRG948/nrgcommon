@@ -8,6 +8,9 @@ revlib = "2026.0.5"
 spotless = "7.0.1"
 wpilib = "2026.2.1"
 
+# The following versions should be kept in sync with the Gradle version.
+freefair = "8.11"
+
 [libraries]
 auto-service = { module = "com.google.auto.service:auto-service", version.ref = "auto-service" }
 auto-service-annotations = { module = "com.google.auto.service:auto-service-annotations", version.ref = "auto-service" }
@@ -30,4 +33,5 @@ wpilib-wpiutil = { module = "edu.wpi.first.wpiutil:wpiutil-java", version.ref = 
 wpilib = ["wpilib-cscore", "wpilib-ntcore", "wpilibj-java", "wpilib-wpilibNewCommands", "wpilib-wpimath", "wpilib-wpinet", "wpilib-wpiunits", "wpilib-wpiutil"]
 
 [plugins]
+freefair-aggregate-javadoc = { id = "io.freefair.aggregate-javadoc", version.ref = "freefair" }
 spotless = { id = "com.diffplug.spotless", version.ref = "spotless" }

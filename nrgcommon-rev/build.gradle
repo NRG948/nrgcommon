@@ -49,5 +49,11 @@ dependencies {
     api libs.wpilib.wpiutil
 }
 
+javadoc {
+    options {
+        links += 'https://codedocs.revrobotics.com/java/'
+    }
+}
+
 // Reformat Java files before compiling the library.
 compileJava.dependsOn 'spotlessApply'

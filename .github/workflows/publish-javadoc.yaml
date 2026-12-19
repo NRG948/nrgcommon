@@ -3,7 +3,6 @@ name: Deploy Javadoc
 on:
   push:
     branches:
-      - master
       - main
 
 jobs:
@@ -21,4 +20,4 @@ jobs:
           target-folder: javadoc
           project: gradle
           custom-command: ./gradlew javadoc
-          subdirectories: nrgcommon nrgcommon-ctre nrgcommon-processor nrgcommon-rev nrgcommon-swerve
+          javadoc-source-folder: nrgcommon-javadoc/build/docs/javadoc
