@@ -25,13 +25,8 @@ The table below lists the published versions of the library and the WPILib relea
 | Version           | Git Tag/Branch | Required WPILib Version |
 |-------------------|----------------|-------------------------|
 | 2026.3.1-SNAPSHOT | main           | 2026.2.1                |
+| 2026.3.1          | v2026.3.1      | 2026.2.1                |
 | 2026.2.4          | v2026.2.4      | 2026.2.1                |
-| 2025.3.2          | v2025.3.2      | 2025.3.2                |
-| 2025.1.0          | v2025.1.0      | 2025.1.1                |
-| 2024.3.1          | v2024.3.1      | 2024.3.1                |
-| 2023.4.0          | v2023.4.0      | 2023.4.2                |
-| 2023.2.0          | v2023.2.0      | 2023.2.1                |
-| 2022.1.0          | v2022.1.0      | 2022.4.1                |
 
 ## How to use the library in a Robot project
 
@@ -62,7 +57,7 @@ Finally, add the `nrgcommon` module and its annotation processor as dependencies
 
 ```gradle
 def nrgcommon = [
-    version: 2026.2.4
+    version: 2026.3.1
 ]
 
 dependencies {
